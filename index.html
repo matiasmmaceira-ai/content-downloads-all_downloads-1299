@@ -18089,6 +18089,8 @@ function App() {
         storage.save("pc_inst", i);
     } return i; };
     const [mudErr, setMudErr] = useState(false);
+    // 15/12/2026 (Matías: aviso de mudanza más visible): ventana al abrir la app en la dirección vieja. "Ahora no" la cierra hasta la próxima vez que se abre; no se guarda nada.
+    const [mudVentana, setMudVentana] = useState(true);
     const mudarme = async () => {
         if (mudando)
             return;
@@ -18397,6 +18399,15 @@ function App() {
                 React.createElement("div", { style: { fontSize: 13, color: C.mut, margin: "4px 0 10px" } }, "Tocá el botón y tus datos se pasan solos. Tarda un segundo."),
                 React.createElement("button", { id: "pc-mudanza-ir", onClick: mudarme, disabled: mudando, style: { width: "100%", padding: 12, borderRadius: 11, border: "none", background: C.grn, color: "#0f1a14", fontSize: 14, fontWeight: 800, cursor: "pointer", opacity: mudando ? 0.6 : 1 } }, mudando ? "Pasando tus datos..." : "Llevar mis datos a la nueva dirección"),
                 mudErr && React.createElement("div", { style: { color: C.red, fontSize: 12, marginTop: 8 } }, "No se pudieron preparar tus datos. Probá de nuevo.")),
+            origenViejo && !mudado && destinoVivo && mudVentana && !mudRes && !mudPend && React.createElement("div", { id: "pc-mudanza-ventana", style: { position: "fixed", inset: 0, background: "rgba(0,0,0,0.75)", zIndex: 2900, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } },
+                React.createElement("div", { style: { maxWidth: 400, width: "100%", background: C.card, border: `1px solid ${C.grn}`, borderRadius: 16, padding: 20, color: C.txt } },
+                    React.createElement("div", { style: { fontSize: 18, fontWeight: 800, marginBottom: 10 } }, "🏠 PaseoCan se mudó a paseocan.com.ar"),
+                    React.createElement("div", { style: { fontSize: 14, lineHeight: 1.5, color: C.txt } }, "Esta dirección se va a dar de baja. Pasá tus datos a paseocan.com.ar para no perder nada."),
+                    React.createElement("div", { style: { fontSize: 14, lineHeight: 1.5, color: C.txt, marginTop: 10 } }, "Con un toque se pasan todos tus datos: clientes, perros, paseos, cobros y estadías."),
+                    React.createElement("div", { style: { fontSize: 13, lineHeight: 1.5, color: C.mut, marginTop: 10 } }, "Después usá la app desde paseocan.com.ar y guardá el ícono nuevo en la pantalla del celular."),
+                    React.createElement("button", { id: "pc-mudanza-ventana-ir", onClick: mudarme, disabled: mudando, style: { marginTop: 16, width: "100%", padding: 13, borderRadius: 11, border: "none", background: C.grn, color: "#0f1a14", fontSize: 15, fontWeight: 800, cursor: "pointer", opacity: mudando ? 0.6 : 1 } }, mudando ? "Pasando tus datos..." : "Llevar mis datos a paseocan.com.ar"),
+                    mudErr && React.createElement("div", { style: { color: C.red, fontSize: 12, marginTop: 8 } }, "No se pudieron preparar tus datos. Probá de nuevo."),
+                    React.createElement("button", { id: "pc-mudanza-ventana-no", onClick: () => setMudVentana(false), style: { marginTop: 8, width: "100%", padding: 12, borderRadius: 11, border: `1px solid ${C.bdr}`, background: "transparent", color: C.mut, fontSize: 14, fontWeight: 700, cursor: "pointer" } }, "Ahora no"))),
             mudRes && React.createElement("div", { id: "pc-mudanza-res", style: { position: "fixed", inset: 0, background: "rgba(0,0,0,0.7)", zIndex: 3000, display: "flex", alignItems: "center", justifyContent: "center", padding: 20 } },
                 React.createElement("div", { style: { background: C.card, border: `1px solid ${C.bdr}`, borderRadius: 16, padding: 20, maxWidth: 380, width: "100%", textAlign: "center" } },
                     React.createElement("div", { style: { fontSize: 40 } }, mudRes.ok ? "✅" : "⚠️"),
